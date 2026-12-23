@@ -36,6 +36,8 @@ class HospitalityCategorizationClient extends SharpApiClient
      * @return string Status URL for polling the job result
      * @throws GuzzleException
      * @api
+     *
+     * @deprecated The SharpAPI /tth/hospitality_product_categories endpoint stops working on 2027-06-16.
      */
     public function categorizeHospitalityProduct(
         string $productName,
@@ -46,6 +48,8 @@ class HospitalityCategorizationClient extends SharpApiClient
         ?string $voiceTone = null,
         ?string $context = null
     ): string {
+        trigger_error('categorizeHospitalityProduct() is deprecated: the SharpAPI /tth/hospitality_product_categories endpoint stops working on 2027-06-16.', E_USER_DEPRECATED);
+
         $response = $this->makeRequest('POST', '/tth/hospitality_product_categories', array_filter([
             'content' => $productName,
             'city' => $city,
